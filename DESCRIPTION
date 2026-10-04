@@ -1,11 +1,14 @@
 Package: xlr8
 Type: Package
-Title: What the Package Does (Title Case)
+Title: Read and Write Structured Excel Workbooks
 Version: 0.1.0
-Author: Who wrote it
-Maintainer: The package maintainer <yourself@somewhere.net>
-Description: More about what it does (maybe more than one line)
-    Use four spaces when indenting paragraphs within the Description.
+Authors@R:
+    person("Geordie", "McRuer", , "geo.mcruer@gmail.com", role = c("aut", "cre"))
+Description: Reads every cell of an Excel workbook together with template metadata that
+    says where each field lives, and writes data, formulas and formatting back
+    into templates at metadata-defined positions using 'openxlsx2'. Used by
+    'tina' to read and regenerate the TINA Project Tracker workbooks. Replaces
+    'reformR'.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
