@@ -12,10 +12,8 @@
 #'
 #' @importFrom fs path
 #' @importFrom stringr str_detect str_c str_sub
-#' @importFrom purrr map
-#' @importFrom tibble tibble
-#' @importFrom dplyr select filter
-#' @importFrom tidyr unnest
+#' @importFrom tibble tibble as_tibble
+#' @importFrom dplyr select filter mutate
 #' @importFrom gplyr filter_in_str
 #' @examples
 #' \dontrun{
@@ -31,17 +29,17 @@ file_tibble_single_path <- function (folder_path,
     folder_path <- str_c(folder_path, "/")
   }
 
-  tibble(
-    file = list.files(folder_path, recursive = recursive),
-    path = path(folder_path, file),
-    info = map(path, ~ .x |>
-                 file.info() |>
-                 tibble() |>
-                 select(size, isdir, mtime))
-  ) |>
-    unnest(info) |>
+  # Filter on file names first, then look up file details in one vectorized call.
+  # Calling file.info() once per file is very slow in large folders.
+  tibble(file = list.files(folder_path, recursive = recursive)) |>
     filter_in_str(file, str_c(file_type, "$")) |>
-    filter(!(filter_out_tilda & str_detect(file, "~")))
+    filter(!(filter_out_tilda & str_detect(file, "~"))) |>
+    mutate(
+      path = path(folder_path, file),
+      file.info(path, extra_cols = FALSE) |>
+        as_tibble() |>
+        select(size, isdir, mtime)
+    )
 }
 
 
