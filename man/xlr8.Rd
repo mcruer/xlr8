@@ -20,3 +20,12 @@
 For more detailed workflows and examples, see the package vignettes and documentation for individual functions.
 }
 
+\author{
+\strong{Maintainer}: Geordie McRuer \email{geo.mcruer@gmail.com}
+
+Authors:
+\itemize{
+  \item Geordie McRuer \email{geo.mcruer@gmail.com}
+}
+
+}
