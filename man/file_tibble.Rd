@@ -8,7 +8,9 @@ file_tibble(
   folder_paths,
   file_type = ".",
   recursive = FALSE,
-  filter_out_tilda = TRUE
+  filter_out_tilda = TRUE,
+  include_dirs = FALSE,
+  one_pass = FALSE
 )
 }
 \arguments{
@@ -19,6 +21,14 @@ file_tibble(
 \item{recursive}{Logical. Should files from subdirectories also be included? Default is FALSE.}
 
 \item{filter_out_tilda}{Logical. Should files with names containing a tilde (~) be excluded? Default is TRUE.}
+
+\item{include_dirs}{Logical. With \code{recursive = TRUE}, should the folders be listed too, empty ones
+included? They have \code{isdir} TRUE, and \code{file_type} doesn't apply to them. Default is FALSE.}
+
+\item{one_pass}{Logical. On Windows, get everything in one pass through PowerShell. This is much faster
+for a big folder on a slow network drive, and slower for a small one, because starting PowerShell takes
+about a second per folder path. If it fails, the usual way is used, with a warning. It has no effect on
+other systems. Default is FALSE.}
 }
 \value{
 A tibble with one row per unique file-path combination, with columns: folder_paths (list of all folder paths provided),
